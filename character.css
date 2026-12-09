@@ -1,0 +1,99 @@
+.game-table.has-character { padding-top: 15px; background-image: radial-gradient(ellipse at 50% 8%,#aabc8330,transparent 42%),radial-gradient(ellipse at 50% 65%,#9daf7c0a,transparent 65%),repeating-linear-gradient(26deg,#ffffff02 0 1px,transparent 1px 4px); }
+.has-character:after { content: ''; position: absolute; z-index: -1; pointer-events: none; left: -8%; right: -8%; top: 158px; height: 69px; border-radius: 50% 50% 0 0; border-top: 3px solid #bb9e6257; box-shadow: 0 -4px 0 #11251e77,0 -10px 30px #06140f48,inset 0 8px 13px #b8c98b07; }
+.opponent-zone { position: relative; min-height: 239px; padding: 0 5px 0; }
+.hamster-seat { --actor-w: 230px; --actor-h: 213px; position: relative; width: var(--actor-w); height: var(--actor-h); margin: 0 auto; pointer-events: none; isolation: isolate; }
+.hamster-rig { position: absolute; inset: 0; transform-origin: 50% 90%; animation: hamster-breathe 4.2s ease-in-out infinite; animation-delay: calc(var(--seat-index)*-.7s); }
+.hamster-body { z-index: 1; }
+.hamster-textures { position: absolute; inset: 0; }
+.hamster-texture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; pointer-events: none; }
+.hamster-texture { opacity: 0; transition: opacity .12s ease; }
+.hamster-seat[data-mood=neutral] .texture-neutral,.hamster-seat[data-mood=thinking] .texture-thinking,.hamster-seat[data-mood=happy] .texture-happy,.hamster-seat[data-mood=sad] .texture-sad { opacity: 1; }
+.hamster-seat:not([data-character=mori]) .texture-neutral { opacity: 1; }
+.hamster-seat[data-mood=happy] .texture-happy { z-index: 1; }
+.hamster-seat[data-mood=neutral] .texture-blink { clip-path: inset(23% 25% 58% 25%); animation: hamster-blink 6.3s steps(1,end) infinite; animation-delay: calc(var(--seat-index)*.8s); z-index: 2; }
+.hamster-shadow { position: absolute; bottom: 7px; left: 50%; width: 74%; height: 17px; transform: translateX(-50%); background: radial-gradient(ellipse,#060d0a69,transparent 70%); }
+.opponent-zone .card-hand { --cw: 56px; --ch: 81px; position: relative; z-index: 3; max-width: 370px; min-height: var(--ch); margin-top: -35px; padding: 8px 0 9px; }
+.opponent-zone .card-hand > .playing-card { transform: translateY(var(--fan-lift,0px)) rotate(var(--fan-angle,0deg)); transform-origin: 50% 100%; box-shadow: 0 2px 0 #aa976f,0 5px 8px #0004; }
+.opponent-zone .card-hand > .playing-card:not(:last-child) { margin-right: min(-16px,calc((100% - var(--cw))/(var(--hand-count) - 1) - var(--cw))); }
+.opponent-zone .card-hand.pick-hand > .playing-card { cursor: pointer; }
+.opponent-zone .card-hand.pick-hand > .playing-card.card-commit { transform: translateY(calc(var(--fan-lift,0px) - 9px)) rotate(var(--fan-angle,0deg)) scale(1.055); z-index: 5; }
+@media (hover: hover) and (pointer: fine) { .opponent-zone .card-hand.pick-hand > .playing-card:hover:not(:disabled,.card-commit) { transform: translateY(calc(var(--fan-lift,0px) - 6px)) rotate(var(--fan-angle,0deg)); outline: 1px solid #f3cf8b; } }
+.opponent-zone .player-label { margin-top: 2px; margin-bottom: 0; gap: 9px; justify-content: center; min-height: 28px; }
+.opponent-zone .player-label b { font-size: 14px; font-weight: 550; }
+.opponent-zone .player-label small { font-size: 12px; color: #c3c7ac; }
+.opponent-zone .score-pill { font-size: 17px; padding: 3px 9px; }
+.opponent-zone .bot-avatar { display: none; }
+.has-character .table-mark { top: 49%; }
+.has-character .onecard-center,.has-character .speed-center { margin-top: 12px; }
+.game-gostop .opponent-zone .card-hand { --cw: 45px; --ch: 65px; max-width: 350px; margin-top: -35px; }
+.game-gostop .opponent-zone .card-hand > .playing-card:not(:last-child) { margin-right: min(-12px,calc((100% - var(--cw))/(var(--hand-count) - 1) - var(--cw))); }
+.game-gostop .opponent-zone { min-height: 220px; }
+.game-seotda .opponent-zone .card-hand { --cw: 56px; --ch: 81px; max-width: 158px; }
+.game-oldmaid .opponent-zone .card-hand { max-width: 500px; }
+.hamster-seat[data-pose=play] .hamster-rig { animation: hamster-play .64s ease-in-out both; }
+.hamster-seat[data-pose=pleased] .hamster-rig { animation: hamster-pleased .75s ease both; }
+.hamster-seat[data-pose=rueful] .hamster-rig { animation: hamster-rueful .8s ease both; }
+.hamster-seat[data-pose=tease] .hamster-rig { animation: character-tease 1.45s ease-in-out both; }
+.hamster-seat[data-character=luna] { --tease-tilt: -2deg; --tease-lift: -2px; }
+.hamster-seat[data-character=otto] { --tease-tilt: .5deg; --tease-lift: 2px; }
+.hamster-seat[data-character=leo] { --tease-tilt: -3deg; --tease-lift: -4px; }
+.hamster-seat[data-character=noir] { --tease-tilt: .4deg; --tease-lift: 0px; }
+.hamster-seat[data-character=remy] { --tease-tilt: 2.4deg; --tease-lift: -3px; }
+.game-table[data-actor="1"] .hamster-seat[data-character-seat="1"] .hamster-shadow { background: radial-gradient(ellipse,#dfbb6a40,transparent 72%); }
+.game-hearts.has-character:after { top: 136px; }
+.has-character .hearts-players { position: relative; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; align-items: end; margin: -4px auto 0; max-width: 740px; }
+.has-character .hearts-player { background: transparent; border: 0; padding: 0 4px 9px; gap: 5px; position: relative; }
+.has-character .hearts-player[data-seat="0"] { display: none; }
+.has-character .hearts-player .hamster-seat { --actor-w: 145px; --actor-h: 135px; flex-shrink: 0; }
+.hearts-held-fan { position: relative; z-index: 3; display: flex; justify-content: center; height: 41px; width: 100%; margin-top: -20px; pointer-events: none; }
+.hearts-held-fan .playing-card { --cw: 30px; --ch: 43px; transform: rotate(calc((var(--held-index) - 1)*8deg)); transform-origin: 50% 100%; }
+.hearts-held-fan > .held-card:not(:last-child) { margin-right: -9px; }
+.has-character .hearts-player b { font-size: 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.has-character .hearts-player > span { padding: 4px 11px; border: 1px solid #c4a97540; border-radius: 20px; background: #13251d47; font-size: 12px; }
+.has-character .hearts-player.current:after { content: ''; position: absolute; width: 38px; height: 2px; border-radius: 2px; background: #e0c382; left: calc(50% - 19px); bottom: 0; box-shadow: 0 0 10px #ddb96e50; }
+.has-character .hearts-center { padding-top: 14px; }
+.own-zone .player-label { position: relative; z-index: 1; }
+@keyframes hamster-breathe { 0%,100% { transform: translateY(0) rotate(-.25deg) scaleY(1); } 50% { transform: translateY(-1.5px) rotate(.25deg) scaleY(1.008); } }
+@keyframes hamster-blink { 0%,93%,98%,100% { opacity: 0; } 94%,97% { opacity: 1; } }
+@keyframes hamster-play { 0%,100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(5px) rotate(-1.4deg) scale(1.025); } }
+@keyframes hamster-pleased { 0%,100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-4px) rotate(1.2deg); } 60% { transform: translateY(0) rotate(-.8deg); } }
+@keyframes hamster-rueful { 0%,100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(1px) rotate(-2deg); } 55% { transform: translateY(1px) rotate(1deg); } }
+@keyframes character-tease { 0%,100% { transform: translateY(0) rotate(0); } 32%,68% { transform: translateY(var(--tease-lift,-2px)) rotate(var(--tease-tilt,1.4deg)); } }
+@media (max-width:760px) {
+  .game-table.has-character { padding-top: 9px; }
+  .hamster-seat { --actor-w: 210px; --actor-h: 195px; }
+  .opponent-zone { min-height: 218px; padding: 0; }
+  .opponent-zone .card-hand { --cw: 49px; --ch: 71px; margin-top: -28px; max-width: 305px; padding-top: 7px; padding-bottom: 5px; }
+  .opponent-zone .player-label { min-height: 25px; }
+  .has-character:after { top: 145px; }
+  .game-gostop .opponent-zone { min-height: 205px; }
+  .game-gostop .opponent-zone .card-hand { --cw: 42px; --ch: 61px; max-width: 300px; margin-top: -28px; }
+  .game-gostop .hwatu-floor { margin-top: 12px; }
+  .game-seotda .opponent-zone .card-hand { --cw: 52px; --ch: 75px; max-width: 150px; margin-top: -28px; }
+  .has-character .hearts-players { gap: 5px; margin-left: -7px; margin-right: -7px; }
+  .has-character .hearts-player .hamster-seat { --actor-w: 112px; --actor-h: 104px; }
+  .hearts-held-fan { height: 35px; margin-top: -16px; }
+  .hearts-held-fan .playing-card { --cw: 25px; --ch: 36px; }
+  .has-character .hearts-player b { font-size: 11px; }
+  .has-character .hearts-player > span { font-size: 11px; padding: 3px 8px; }
+  .has-character .hearts-player strong { font-size: 16px; }
+  .has-character .hearts-player > small { font-size: 10px; }
+  .game-hearts.has-character:after { top: 109px; }
+  .has-character .table-middle { min-height: 100px; }
+  .has-character .onecard-center,.has-character .speed-center { min-height: 135px; margin: 9px 0; }
+  .has-character.game-blackjack .table-middle { min-height: 95px; }
+}
+@media (max-width:360px) {
+  .hamster-seat { --actor-w: 193px; --actor-h: 179px; }
+  .opponent-zone { min-height: 201px; }
+  .opponent-zone .card-hand { --cw: 45px; --ch: 65px; margin-top: -26px; }
+  .game-gostop .opponent-zone { min-height: 192px; }
+  .game-gostop .opponent-zone .card-hand { --cw: 39px; --ch: 56px; margin-top: -26px; }
+  .has-character:after { top: 132px; }
+  .has-character .hearts-player .hamster-seat { --actor-w: 96px; --actor-h: 89px; }
+  .hearts-held-fan { margin-top: -14px; }
+  .game-hearts.has-character:after { top: 91px; }
+}
+html[data-motion=off] .hamster-rig,html[data-motion=off] .hamster-texture { animation: none; transition: none; }
+html[data-motion=off] .texture-blink { opacity: 0; }
+@media (prefers-reduced-motion:reduce) { .hamster-rig,.hamster-texture { animation: none; transition: none; } .texture-blink { opacity: 0; } }

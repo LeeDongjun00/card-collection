@@ -1,0 +1,5 @@
+android/build/
+android/keys/
+android/app/src/main/assets/app-assets.json
+android/app/src/main/assets/www/
+dist/
