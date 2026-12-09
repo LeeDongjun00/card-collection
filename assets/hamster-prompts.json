@@ -1,0 +1,27 @@
+{
+  "tool": "built-in image_gen",
+  "character": "Mori / 모리",
+  "purpose": "Card Club seated opponent and expression textures",
+  "variants": [
+    {
+      "state": "neutral",
+      "prompt": "Use case: game-character-asset. Create an ORIGINAL premium mobile card game opponent character, one clean reusable transparent PNG cutout, not a mockup. A lovable adult golden hamster named Mori with a squat round body, plush short cinnamon-tan fur, a large warm ivory muzzle and cheek pouches, tiny dark brown nose, round black eyes with subtle warm highlights, rounded dusty rose inner ears, and a distinctive asymmetrical toasted-brown teardrop tuft over its LEFT forehead. Small quiet expression, attentive and slightly shrewd, looking directly toward the viewer across a card table. Wearing a perfectly tailored dark forest-green waistcoat with one small antique brass button and a tiny simple brass club-shaped lapel pin. No hat, no glasses. Unique and consistent character design; no resemblance to a known cartoon mascot. Stylized 3D stop-motion handcrafted felt-and-clay aesthetic, sophisticated tactile game art, soft fine fur, matte fabric, warm ivory and rich green and subdued brass, not glossy plastic, not anime, not photoreal wildlife.\nComposition: straight-on frontal medium bust of a hamster SEATED at the far end of an invisible card table. Both ears, head, full chubby torso and both short forearms visible. Character centered, ears around y=12%, torso bottom y=90%. Two little cream paws rest forward at lower LEFT and RIGHT of the torso, at about x=28% and 72%, y=76%, as if cradling an invisible fan of cards between them. Leave chest center unobstructed so our UI can draw actual cards in front later. No actual cards, no table, no chair, no floor. A clean symmetric readable silhouette, restrained 3/4 top studio softbox lighting from upper left, soft ambient green bounce from below. Keep camera square-on with very slight top view of paws. Real alpha transparency everywhere outside hamster. No vignette, no background glow, no contact shadow extending outside silhouette. No text, no logos, no interface, no extra objects. Render crisp at high quality with enough empty transparent margin for motion. One single hamster, exactly two paws."
+    },
+    {
+      "state": "thinking",
+      "prompt": "Edit target: the provided original Mori hamster game-character cutout. Change ONLY the hamster's expression: lower the gaze toward the invisible cards in front of its chest, brows slightly concentrated, mouth gently pursed in thought. Same open black eyes, subtly looking down. Keep all other pixels, pose, paws, waistcoat, club pin, tuft, warm fur, silhouette, camera, object size, and alignment as close as possible to the reference. Keep the exact same transparent canvas dimensions and composition. Real alpha transparency outside the hamster. Do not add a scene, cards, text, props, shadows, border, or background. This is one aligned expression texture for an in-game character, not a character sheet. Produce one hamster only."
+    },
+    {
+      "state": "happy",
+      "prompt": "Edit target: the provided original Mori hamster game-character cutout. Change ONLY the hamster's expression: a warm, quietly delighted winning smile, eyes curved in a small happy squint while still open, cheeks lifted a little, tiny confident smile. No teeth and no open mouth. Keep all other pixels, pose, paws, waistcoat, club pin, tuft, warm fur, silhouette, camera, object size, and alignment as close as possible to the reference. Keep the exact same transparent canvas dimensions and composition. Real alpha transparency outside the hamster. Do not add a scene, cards, text, props, shadows, border, or background. This is one aligned expression texture for an in-game character, not a character sheet. Produce one hamster only."
+    },
+    {
+      "state": "sad",
+      "prompt": "Edit target: the provided original Mori hamster game-character cutout. Change ONLY the hamster's expression: a charming, restrained disappointed look after losing a card trick, inner brows slightly lifted, eyes a little surprised and gently rueful, tiny closed-mouth pout. Not crying, not angry, not exaggerated emoji. Keep all other pixels, pose, paws, waistcoat, club pin, tuft, warm fur, silhouette, camera, object size, and alignment as close as possible to the reference. Keep the exact same transparent canvas dimensions and composition. Real alpha transparency outside the hamster. Do not add a scene, cards, text, props, shadows, border, or background. This is one aligned expression texture for an in-game character, not a character sheet. Produce one hamster only."
+    },
+    {
+      "state": "blink",
+      "prompt": "Edit target: the provided original Mori hamster game-character cutout. Change ONLY both eyes to naturally CLOSED eyelids during a calm blink. The eyelids follow exactly the reference eyes position and size, short gentle curved arcs, no lashes. Keep the neutral mouth expression unchanged. Keep all other pixels, pose, paws, waistcoat, club pin, tuft, warm fur, silhouette, camera, object size, and alignment as close as possible to the reference. Keep the exact same transparent canvas dimensions and composition. Real alpha transparency outside the hamster. Do not add a scene, cards, text, props, shadows, border, or background. This is one aligned expression texture for an in-game character, not a character sheet. Produce one hamster only."
+    }
+  ]
+}

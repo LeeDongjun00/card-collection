@@ -1,0 +1,60 @@
+{
+  "tool": "built-in image_gen",
+  "characters": [
+    {
+      "id": "luna",
+      "neutral": {
+        "asset": "assets/cast/luna-neutral.webp",
+        "prompt": "Production asset for Card Club, an original premium mobile card game. An elegant adult pearl-cream hamster, rose inner ears, glossy deep brown eyes and a single swoop of light golden hair tucked neatly to one side. Muted plum velvet vest, small antique-gold floral brooch. Pretty, composed eyes and a tiny knowing smile. Render one original anthropomorphic animal, front-facing and symmetrical overall, seated at a card table (the table is invisible). Matte handcrafted stop-motion felt miniature, short realistic soft fibers, premium warm restrained cinematic lighting from upper left, slight green bounce, natural materials. Bust portrait including both hands. Place both cream or fur-colored paws in front and low at x=25% and 75%, y=88% to visually hold the game's future overlay of cards. Ears/face around top half, paws fully visible below, dark tailored vest at chest. Frontal neutral camera at seated eye level. Single compact character fills a near-square canvas but keep a clear small transparent margin completely around it. Genuine transparent alpha, no background including checkerboard, no floor, no table, no chair, no cards, no letters, no text, no border, no props except named clothing, no shadow outside silhouette. No known characters."
+      },
+      "happy": {
+        "asset": "assets/cast/luna-happy.webp",
+        "prompt": "Edit the provided transparent premium card game hamster character cutout. Change ONLY the viewer-left eye to a long playful wink, with the other eye open, cheeks subtly lifted and same small closed-mouth smile. Hair, ears, paws, coat, colors, pose, silhouette and light stay exactly like the provided image. Camera and framing are pixel aligned with the original. Same canvas dimensions, genuine transparency, one single character, no props, no background, no text."
+      }
+    },
+    {
+      "id": "otto",
+      "neutral": {
+        "asset": "assets/cast/otto-neutral.webp",
+        "prompt": "Production asset for Card Club, an original premium mobile card game. An elderly broad-faced brown beaver with warm steady eyes, gently silvered eyebrows and muzzle, two small unmistakable front teeth, one subtle nick in an ear, dark tobacco tweed waistcoat and an antique brass pocket-watch chain. Kind, weathered and quietly formidable. No glasses or hat. Render one original anthropomorphic animal, front-facing and symmetrical overall, seated at a card table (the table is invisible). Matte handcrafted stop-motion felt miniature, short realistic soft fibers, premium warm restrained cinematic lighting from upper left, slight green bounce, natural materials. Bust portrait including both hands. Place both cream or fur-colored paws in front and low at x=25% and 75%, y=88% to visually hold the game's future overlay of cards. Ears/face around top half, paws fully visible below, dark tailored vest at chest. Frontal neutral camera at seated eye level. Single compact character fills a near-square canvas but keep a clear small transparent margin completely around it. Genuine transparent alpha, no background including checkerboard, no floor, no table, no chair, no cards, no letters, no text, no border, no props except named clothing, no shadow outside silhouette. No known characters."
+      },
+      "happy": {
+        "asset": "assets/cast/otto-happy.webp",
+        "prompt": "Edit the given transparent card-game character cutout. Change ONLY eyelids, eyebrows and mouth expression to show a warm closed-eye grandfatherly chuckle, raised cheeks and slightly curled mouth but keep the front teeth. Keep exact same view, coordinate positions and anatomical proportions especially outside face. The clothing, paws geometry, ears, tuft, shoulders, silhouette, body, canvas dimensions, transparency, hair, artistic material and light should match the provided original pixel-for-pixel. One character in the exact same square transparent canvas. No background, text, cards, or objects. The changed face will be used as a registered overlay when the character teases the player."
+      }
+    },
+    {
+      "id": "leo",
+      "neutral": {
+        "asset": "assets/cast/leo-neutral.webp",
+        "prompt": "Production asset for Card Club, an original premium mobile card game. A young adult golden lion with compact rounded rust-colored mane, round ears, cream muzzle, slightly puzzled round eyes and a good-natured crooked closed-mouth smile. A tailored midnight-teal vest with a small dull brass diamond pin. Endearingly naive rather than infantile. Render one original anthropomorphic animal, front-facing and symmetrical overall, seated at a card table (the table is invisible). Matte handcrafted stop-motion felt miniature, short realistic soft fibers, premium warm restrained cinematic lighting from upper left, slight green bounce, natural materials. Bust portrait including both hands. Place both cream or fur-colored paws in front and low at x=25% and 75%, y=88% to visually hold the game's future overlay of cards. Ears/face around top half, paws fully visible below, dark tailored vest at chest. Frontal neutral camera at seated eye level. Single compact character fills a near-square canvas but keep a clear small transparent margin completely around it. Genuine transparent alpha, no background including checkerboard, no floor, no table, no chair, no cards, no letters, no text, no border, no props except named clothing, no shadow outside silhouette. No known characters."
+      },
+      "happy": {
+        "asset": "assets/cast/leo-happy.webp",
+        "prompt": "Edit the given transparent card-game character cutout. Change ONLY eyelids, eyebrows and mouth expression to show a mildly goofy pleased grin, one eyebrow tilted up and a wink, same muzzle shape. Keep exact same view, coordinate positions and anatomical proportions especially outside face. The clothing, paws geometry, ears, tuft, shoulders, silhouette, body, canvas dimensions, transparency, hair, artistic material and light should match the provided original pixel-for-pixel. One character in the exact same square transparent canvas. No background, text, cards, or objects. The changed face will be used as a registered overlay when the character teases the player."
+      }
+    },
+    {
+      "id": "noir",
+      "neutral": {
+        "asset": "assets/cast/noir-neutral.webp",
+        "prompt": "Production asset for Card Club, an original premium mobile card game. A slim adult charcoal cat with tall pointed ears, short velvet fur, pale amber narrow eyes, neat whiskers and unreadable poker face. Tailored deep navy waistcoat, tiny antique brass spade pin. Unsmiling and elegant. Render one original anthropomorphic animal, front-facing and symmetrical overall, seated at a card table (the table is invisible). Matte handcrafted stop-motion felt miniature, short realistic soft fibers, premium warm restrained cinematic lighting from upper left, slight green bounce, natural materials. Bust portrait including both hands. Place both cream or fur-colored paws in front and low at x=25% and 75%, y=88% to visually hold the game's future overlay of cards. Ears/face around top half, paws fully visible below, dark tailored vest at chest. Frontal neutral camera at seated eye level. Single compact character fills a near-square canvas but keep a clear small transparent margin completely around it. Genuine transparent alpha, no background including checkerboard, no floor, no table, no chair, no cards, no letters, no text, no border, no props except named clothing, no shadow outside silhouette. No known characters."
+      },
+      "happy": {
+        "asset": "assets/cast/noir-happy.webp",
+        "prompt": "Edit the given transparent card-game character cutout. Change ONLY eyelids, eyebrows and mouth expression to show a single slow wink on viewer-left and the tiniest smirk, keep the other eye piercing and cool. Keep exact same view, coordinate positions and anatomical proportions especially outside face. The clothing, paws geometry, ears, tuft, shoulders, silhouette, body, canvas dimensions, transparency, hair, artistic material and light should match the provided original pixel-for-pixel. One character in the exact same square transparent canvas. No background, text, cards, or objects. The changed face will be used as a registered overlay when the character teases the player."
+      }
+    },
+    {
+      "id": "remy",
+      "neutral": {
+        "asset": "assets/cast/remy-neutral.webp",
+        "prompt": "Production asset for Card Club, an original premium mobile card game. A clever adult river otter, dark chocolate fur, cream chin and throat, tiny round ears, a subtle one-sided mischievous grin, warm dark eyes, muted burgundy vest with antique brass button. Smooth rounded compact silhouette. Render one original anthropomorphic animal, front-facing and symmetrical overall, seated at a card table (the table is invisible). Matte handcrafted stop-motion felt miniature, short realistic soft fibers, premium warm restrained cinematic lighting from upper left, slight green bounce, natural materials. Bust portrait including both hands. Place both cream or fur-colored paws in front and low at x=25% and 75%, y=88% to visually hold the game's future overlay of cards. Ears/face around top half, paws fully visible below, dark tailored vest at chest. Frontal neutral camera at seated eye level. Single compact character fills a near-square canvas but keep a clear small transparent margin completely around it. Genuine transparent alpha, no background including checkerboard, no floor, no table, no chair, no cards, no letters, no text, no border, no props except named clothing, no shadow outside silhouette. No known characters."
+      },
+      "happy": {
+        "asset": "assets/cast/remy-happy.webp",
+        "prompt": "Edit the given transparent card-game character cutout. Change ONLY eyelids, eyebrows and mouth expression to show a sly warm squint with one cheek lifted, a subtle lopsided smile. Keep exact same view, coordinate positions and anatomical proportions especially outside face. The clothing, paws geometry, ears, tuft, shoulders, silhouette, body, canvas dimensions, transparency, hair, artistic material and light should match the provided original pixel-for-pixel. One character in the exact same square transparent canvas. No background, text, cards, or objects. The changed face will be used as a registered overlay when the character teases the player."
+      }
+    }
+  ]
+}
