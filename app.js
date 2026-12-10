@@ -1,8 +1,8 @@
-import { GAMES, SUITS, rankName, isRed, createGame, act, onecardLegal, blackjackValue, pokerLabel, badugiLabel, seotdaScore, hwatuScore, speedLegal, speedBlocked, heartsLegal, solitaireAction } from './games.js';
+import { GAMES, FRUIT_RUSH, SUITS, rankName, isRed, createGame, act, onecardLegal, blackjackValue, pokerLabel, badugiLabel, seotdaScore, hwatuScore, speedLegal, speedBlocked, heartsLegal, solitaireAction } from './games.js';
 import { createCardHold } from './card-hold.js';
 
 import { createCardMotion } from './motion.js';
-import { cardFace, cardBack, coverArt, avatarArt, AVATARS, GAME_THEMES } from './visuals.js';
+import { cardFace, cardBack, coverArt, avatarArt, fruitArt, fruitCard, AVATARS, GAME_THEMES } from './visuals.js';
 import { TogetherUI } from './together.js';
 import { hamsterSeat, createHamsterDirector, chooseCast, characterName } from './hamster.js';
 import { captureFeedbackState, gameFeedback, createGameFeedback } from './feedback.js';
@@ -26,6 +26,7 @@ if (!['classic', 'noir'].includes(saved.profile.deck)) saved.profile.deck = 'cla
 
 let query = '', filter = 'all', route = 'library', game = null, selected = [], source = null, speedPaused = false;
 let toastTimer, audioContext, noiseBuffer, resultDismissed = false;
+let fruitDeadline = null, fruitTimer;
 const motion = createCardMotion({ enabled: () => saved.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches, renderCard: card, beat: sound, onStart: () => hamsters.begin(), onRest: () => { hamsters.cancel(); queueMicrotask(hamsters.schedule); }, onEvent: event => hamsters.event(event, game) });
 const hamsters = createHamsterDirector({
   enabled: () => saved.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -145,14 +146,15 @@ function saveGame() {
 }
 function openGame(id, fresh = false) {
   feedback.cancel(); motion.cancel();
-  if (!GAMES.some(g => g.id === id)) { location.hash = 'library'; return; }
+  const info = GAMES.find(g => g.id === id);
+  if (!info) { location.hash = 'library'; return; }
   const resume = !fresh && saved.sessions[id] && !saved.sessions[id].done;
   game = resume ? saved.sessions[id] : createGame(id);
-  if (game.hands?.[1]) game.cast ||= chooseCast(id);
+  if (info.category !== 'solo') game.cast ||= chooseCast(id);
   selected = []; source = null; resultDismissed = false; speedPaused = game.id === 'speed' && game.phase === 'play';
   saved.recent = [id, ...saved.recent.filter(x => x !== id)].slice(0, 12); saveGame(); renderGame();
   window.scrollTo(0, 0);
-  if (!resume) void motion.intro();
+  if (!resume && id !== 'fruit-rush') void motion.intro();
 }
 function card(c, opts = {}) {
   const { back = false, action, index, selected = false, disabled = false, canReject = false, extra = '', area, offset, zone, fanAngle = 0, fanLift = 0 } = opts;
@@ -200,8 +202,72 @@ function heartSeat(g, who, score) {
   return '<div data-seat="' + who + '" class="hearts-player ' + (g.turn === who && !g.done ? 'current' : '') + '">' + (who ? hamsterSeat(g, who, true) : '<span class="player-avatar">' + avatarArt(playerAvatar(0)) + '</span>') + held + '<b>' + escape(playerName(who)) + '</b><span>벌점 <strong>' + score + '</strong></span><small>' + g.hands[who].length + '장</small></div>';
 }
 const button = (text, action, disabled = false, style = 'primary-button') => `<button class="${style}" data-action="${action}" ${disabled ? 'disabled' : ''}>${text}</button>`;
+
+const fruitTimeLeft = () => fruitDeadline === null ? game.remainingMs : Math.max(0, fruitDeadline - performance.now());
+function renderFruitRush(g) {
+  const round = `<div class="fruit-rush-meta"><span>라운드 <b>${g.round} / ${FRUIT_RUSH.rounds}</b></span><span>점수 <b>${g.score} / ${FRUIT_RUSH.goal}</b></span></div>`;
+  const controls = (action, label) => `<button class="primary-button" data-action="${action}" data-fruit-focus>${label}</button>`;
+  if (g.phase === 'ready') {
+    return `<div class="fruit-rush">${round}<div class="fruit-rush-intro"><div aria-hidden="true">${FRUIT_RUSH.fruits.map((_, i) => fruitArt(i)).join('')}</div>${controls('fruit-next', '게임 시작')}</div></div>`;
+  }
+  if (g.phase === 'play' && fruitDeadline === null) {
+    return `<div class="fruit-rush">${round}<div class="fruit-rush-intro"><p>일시정지</p>${controls('fruit-resume', '계속 플레이')}</div></div>`;
+  }
+
+  const playing = g.phase === 'play';
+  const remaining = playing ? fruitTimeLeft() : 0;
+  const clock = playing ? `<div class="fruit-rush-clock"><progress aria-label="남은 시간" max="${FRUIT_RUSH.roundMs}" value="${remaining}"></progress><span>${Math.ceil(remaining / 1000)}초</span></div>` : '';
+  const cards = g.cards.map(c => `<div role="img" aria-label="${FRUIT_RUSH.fruits[c.fruit]} ${c.count}개">${fruitCard(c)}</div>`).join('');
+  const answers = FRUIT_RUSH.fruits.map((label, i) => `<button class="secondary-button" data-action="fruit-answer" data-index="${i}" ${i === 0 ? 'data-fruit-focus' : ''}>${fruitArt(i)}${label}</button>`).join('');
+  const actions = playing ? `<div class="fruit-rush-answers">${answers}<button class="secondary-button" data-action="fruit-answer" data-index="-1">없음</button></div>${button('일시정지', 'fruit-pause', false, 'table-text-button')}` : g.done ? `<p>${escape(g.roundResult)}</p>` : controls('fruit-next', '다음 라운드');
+  return `<div class="fruit-rush">${round}${clock}<p class="fruit-rush-target">어떤 과일이 <strong>${g.target}개</strong>일까요?</p><div class="fruit-rush-cards">${cards}</div>${actions}</div>`;
+}
+
+function stopFruitClock() {
+  clearInterval(fruitTimer);
+  fruitDeadline = null;
+}
+function pauseFruitRush(render = true) {
+  if (fruitDeadline === null) return;
+  game.remainingMs = fruitTimeLeft();
+  stopFruitClock();
+  saveGame();
+  if (render) renderGame();
+}
+function startFruitClock() {
+  fruitDeadline = performance.now() + game.remainingMs;
+  fruitTimer = setInterval(() => {
+    const remaining = fruitTimeLeft();
+    if (!remaining) { updateFruitRush('fruit-timeout'); return; }
+    $('.fruit-rush-clock progress').value = remaining;
+    const clock = $('.fruit-rush-clock span');
+    const seconds = `${Math.ceil(remaining / 1000)}초`;
+    if (clock.textContent !== seconds) clock.textContent = seconds;
+  }, 50);
+}
+function updateFruitRush(action, value) {
+  if (action === 'fruit-pause') {
+    pauseFruitRush();
+  } else if (action === 'fruit-resume') {
+    if (fruitDeadline !== null || game.phase !== 'play') return;
+    startFruitClock();
+    renderGame();
+  } else {
+    if (action === 'fruit-answer' && fruitDeadline === null) return;
+    if (fruitDeadline !== null && fruitTimeLeft() === 0) action = 'fruit-timeout';
+    if (!act(game, action, value)) return;
+    stopFruitClock();
+    if (game.phase === 'play') startFruitClock();
+    else if (game.done) sound(game.outcome === 'win' ? 'win' : 'loss');
+    saveGame();
+    renderGame();
+  }
+  $('[data-fruit-focus], .round-result [data-action=new-game]')?.focus({ preventScroll: true });
+}
+
 function renderTable() {
   const g = game;
+  if (g.id === 'fruit-rush') return renderFruitRush(g);
   if (['solitaire', 'freecell'].includes(g.id)) return renderSolitaire();
   if (g.id === 'gostop') {
     const score = hwatuScore(g.captures[0]), cpu = hwatuScore(g.captures[1]);
@@ -247,9 +313,12 @@ function resultMetric(who) {
 function renderRoundResult() {
   if (!game.done || resultDismissed) return '';
   const solo = ['solitaire', 'freecell'].includes(game.id);
-  const title = game.outcome === 'win' ? solo ? '완성' : '승리' : game.outcome === 'loss' ? '패배' : '무승부';
+  const fruitRush = game.id === 'fruit-rush';
+  const titles = { win: solo ? '완성' : '승리', loss: '패배', draw: '무승부' };
+  const title = fruitRush ? (game.outcome === 'win' ? '목표 달성' : '도전 종료') : titles[game.outcome];
   const burst = game.outcome === 'win' ? '<div class="result-burst" aria-hidden="true">' + Array.from({ length: 8 }, (_, i) => '<span style="--i:' + i + '">' + SUITS[i % 4] + '</span>').join('') + '</div>' : '';
-  return '<section class="round-result outcome-' + game.outcome + '" aria-label="게임 결과"><button class="icon-button result-close" data-action="result-close" aria-label="결과 닫기">' + icon('close') + '</button>' + burst + '<div class="result-seal" aria-hidden="true">' + GAME_THEMES[game.id].symbol + '</div><h2>' + title + '</h2>' + (solo ? '<div class="result-solo">52장 정리 완료</div>' : '<div class="result-comparison"><div><span>' + escape(playerName(0)) + '</span><strong>' + resultMetric(0) + '</strong></div><i>:</i><div><span>' + (game.id === 'hearts' ? '상대 최저' : escape(playerName(1))) + '</span><strong>' + resultMetric(1) + '</strong></div></div>') + '<div class="result-actions">' + replayMarkup() + '<a class="secondary-button" href="#library">라이브러리</a></div></section>';
+  const metric = fruitRush ? `${game.score}점 · 목표 ${FRUIT_RUSH.goal}점` : '52장 정리 완료';
+  return '<section class="round-result outcome-' + game.outcome + '" aria-label="게임 결과"><button class="icon-button result-close" data-action="result-close" aria-label="결과 닫기">' + icon('close') + '</button>' + burst + '<div class="result-seal" aria-hidden="true">' + GAME_THEMES[game.id].symbol + '</div><h2>' + title + '</h2>' + (solo || fruitRush ? '<div class="result-solo">' + metric + '</div>' : '<div class="result-comparison"><div><span>' + escape(playerName(0)) + '</span><strong>' + resultMetric(0) + '</strong></div><i>:</i><div><span>' + (game.id === 'hearts' ? '상대 최저' : escape(playerName(1))) + '</span><strong>' + resultMetric(1) + '</strong></div></div>') + '<div class="result-actions">' + replayMarkup() + '<a class="secondary-button" href="#library">라이브러리</a></div></section>';
 }
 function displayStatus() {
   const concise = {
@@ -276,6 +345,7 @@ function renderGame() {
   }
 }
 function showModal(title, body, cls = '') {
+  pauseFruitRush();
   modal.className = cls;
   modal.innerHTML = '<div class="modal-heading"><h2>' + title + '</h2><button class="icon-button" data-action="close-modal" aria-label="닫기">' + icon('close') + '</button></div>' + body;
   modal.showModal();
@@ -471,6 +541,7 @@ function clickHandler(event) {
   if (action === 'rules') { rules(); return; }
   if (action === 'restart') { showModal('새 게임을 시작할까요?', '<p class="modal-subtitle">진행 중인 판이 초기화됩니다.</p><div class="modal-actions"><button class="secondary-button" data-action="close-modal">계속 플레이</button><button class="primary-button" data-action="new-game">새 게임 시작</button></div>'); return; }
   if (action === 'new-game') { if (modal.open) modal.close(); openGame(game.id, true); return; }
+  if (game.id === 'fruit-rush' && action.startsWith('fruit-')) { updateFruitRush(action, index); return; }
   if (action === 'select-card') { selected = selected.includes(index) ? selected.filter(i => i !== index) : [...selected, index]; renderSelection(); return; }
   if (action === 'source') { sourceClick(el); return; }
   if (action === 'destination') {
@@ -574,6 +645,7 @@ async function receiveRoomGame(next, previous) {
   }
 }
 function navigate() {
+  pauseFruitRush(false);
   cardHold.cancel();
   roomDrop = null;
   feedback.cancel(); motion.cancel();
@@ -594,9 +666,10 @@ modal.addEventListener('close', () => {
   hamsters.schedule();
 });
 window.addEventListener('hashchange', navigate);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) hamsters.schedule(); if (document.hidden) { cardHold.cancel(); feedback.cancel(); motion.cancel(); if (game?.network) together.setPaused(true); } if (document.hidden && game?.id === 'speed') { speedPaused = true; if (route === 'game') renderGame(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) hamsters.schedule(); if (document.hidden) { pauseFruitRush(); cardHold.cancel(); feedback.cancel(); motion.cancel(); if (game?.network) together.setPaused(true); } if (document.hidden && game?.id === 'speed') { speedPaused = true; if (route === 'game') renderGame(); } });
 window.addEventListener('resize', () => { cardHold.cancel(); feedback.cancel(); motion.cancel(); });
-window.addEventListener('cardclub:pause', () => { cardHold.cancel(); feedback.cancel(); motion.cancel(); if (game?.network) together.setPaused(true); if (game?.id === 'speed') { speedPaused = true; if (route === 'game') renderGame(); } });
+window.addEventListener('cardclub:pause', () => { pauseFruitRush(); cardHold.cancel(); feedback.cancel(); motion.cancel(); if (game?.network) together.setPaused(true); if (game?.id === 'speed') { speedPaused = true; if (route === 'game') renderGame(); } });
+window.addEventListener('pagehide', () => pauseFruitRush());
 setInterval(() => {
   if (!game?.network && !motion.busy && !committingCard && !cardHold.busy && route === 'game' && game?.id === 'speed' && game.phase === 'play' && !game.done && !speedPaused && !modal.open && !document.hidden) {
     if (game.hands[1].some(c => speedLegal(game, c, 0) || speedLegal(game, c, 1))) updateGame('tick');

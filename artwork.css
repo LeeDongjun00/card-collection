@@ -63,6 +63,23 @@ body { background: #161c1e; }
 .room-wood { --room-felt: #423830; }
 .room-plum { --room-felt: #3e3440; }
 .game-table:before { border-color: #d8bc7a18; inset: 24px 6%; border-radius: 180px; box-shadow: 0 0 0 5px #15262018, 0 0 0 6px #d9bb7d0a; }
+.fruit-rush { width: min(100%, 460px); margin-inline: auto; display: grid; justify-items: center; gap: 16px; position: relative; }
+.fruit-rush-meta, .fruit-rush-clock { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #e2dac4; font-size: 14px; font-variant-numeric: tabular-nums; }
+.fruit-rush-meta b { color: #fff1cf; margin-inline-start: 3px; }
+.fruit-rush-clock progress { flex: 1; height: 7px; accent-color: #eebd75; }
+.fruit-rush-clock span { min-width: 2.5em; text-align: end; }
+.fruit-rush-target { margin: 0; color: #fff1cf; font-size: clamp(16px, 4vw, 22px); }
+.fruit-rush-target strong { color: #ffd299; font-size: 1.65em; line-height: 1; }
+.fruit-rush-cards, .fruit-rush-answers { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(5px, 2vw, 14px); }
+.fruit-rush-cards { max-width: 400px; }
+.fruit-rush-cards > div { min-width: 0; }
+.fruit-card { width: 100%; display: block; border-radius: 9%; filter: drop-shadow(0 5px 6px #0b1d1490); }
+.fruit-rush-answers .secondary-button { min-height: 56px; flex-direction: column; gap: 3px; padding: 5px 2px; border-color: #c7a76980; background: #182f25; color: #fff1cf; font-size: clamp(12px, 3.2vw, 15px); white-space: nowrap; }
+.fruit-rush-answers .secondary-button:hover { background: #274537; }
+.fruit-rush .fruit-icon { width: 24px; height: 24px; }
+.fruit-rush-intro { min-height: 240px; display: grid; align-content: center; justify-items: center; gap: 25px; }
+.fruit-rush-intro div { display: flex; gap: 12px; }
+.fruit-rush-intro .fruit-icon { width: 46px; height: 46px; }
 .table-mark { position: absolute; z-index: -1; top: 38%; left: 50%; transform: translate(-50%,-50%); font: 94px/1 Georgia,serif; color: #e2c9900a; pointer-events: none; }
 .player-avatar { width: 37px; height: 37px; flex-shrink: 0; padding: 0; background: #527269; color: #f8e6bc; border: 1px solid #d0b78770; overflow: hidden; box-shadow: 0 2px 5px #07150e33; }
 .own-avatar { cursor: pointer; }

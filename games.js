@@ -1,3 +1,10 @@
+export const FRUIT_RUSH = {
+  fruits: ['사과', '배', '블루베리'],
+  rounds: 8,
+  roundMs: 5000,
+  goal: 12,
+};
+
 export const GAMES = [
   { id: 'onecard', name: '원카드', english: 'ONE CARD', category: 'party', people: '나 + 상대', time: '3~5분', tag: '인기', color: 'mint', motif: '7', desc: '같은 무늬, 같은 숫자. 마지막 한 장까지!', rules: ['같은 무늬 또는 숫자의 카드를 내고, 손패를 먼저 비우면 승리해요.', '2는 2장, A는 3장 공격. 공격 카드로 받아치거나 쌓인 만큼 가져오세요.', 'J를 내면 한 번 더! 7을 내면 다음 무늬를 선택할 수 있어요. 카드를 낼 수 있어도 가져올 수 있어요.'] },
   { id: 'oldmaid', name: '도둑잡기', english: 'OLD MAID', category: 'party', people: '나 + 상대', time: '2~4분', tag: '가볍게 한 판', color: 'lilac', motif: 'JOKER', desc: '이 카드, 가져가도 괜찮을까?', rules: ['같은 숫자의 카드 두 장을 자동으로 버리고 시작해요.', '상대의 뒷면 카드 한 장을 선택하세요. 짝이 생기면 자동으로 버려요.', '서로 한 장씩 가져가다가 마지막에 조커를 가진 사람이 패배해요.'] },
@@ -8,6 +15,7 @@ export const GAMES = [
   { id: 'hoola', name: '훌라', english: 'HOOLA', category: 'strategy', people: '나 + 상대', time: '5~8분', tag: '', color: 'sky', motif: '3', desc: '모으고, 내려놓고, 먼저 비우고.', rules: ['일곱 장씩 받고 내 차례에 더미나 버린 패에서 한 장을 가져와요.', '같은 숫자 3장 이상, 또는 같은 무늬의 연속 숫자 3장 이상을 선택해 등록해요. A는 1로만 사용해요.', '등록한 묶음에는 양쪽 모두 한 장씩 붙일 수 있어요. 카드를 한 장 버리면 차례가 끝나요.', '2인 기본 러미 방식의 훌라예요. 땡큐·스톱 선언은 없으며 손패를 모두 비우면 승리해요.'] },
   { id: 'badugi', name: '바둑이', english: 'BADUGI', category: 'strategy', people: '나 + 상대', time: '2~3분', tag: '', color: 'violet', motif: '4', desc: '겹치지 않게, 가장 낮게.', rules: ['서로 다른 무늬와 숫자로 구성된 가장 낮은 패를 만들어요. A는 가장 낮아요.', '바꾸고 싶은 카드를 선택하고 교환하세요. 최대 세 번 바꿀 수 있고 0장을 선택해도 한 번을 사용해요.', '유효한 카드 수가 많은 쪽이 우선! 같은 장수면 가장 높은 숫자부터 낮은 쪽이 승리해요. 베팅 없이 족보만 겨뤄요.'] },
   { id: 'speed', name: '스피드', english: 'SPEED', category: 'party', people: '나 + 상대', time: '1~3분', tag: '순발력!', color: 'lemon', motif: '⚡', desc: '생각보다 손이 빠른 당신을 위해.', rules: ['가운데 두 카드보다 숫자가 하나 높거나 낮은 카드를 빠르게 내세요. A와 K도 이어져요.', '손패는 다섯 장까지 자동으로 채워지고, 상대도 실시간으로 카드를 내요.', '양쪽 모두 낼 수 없으면 가운데 뒤집기를 누르세요. 더미와 손패를 먼저 비우면 승리해요. 교착되면 남은 카드 수로 비교해요.'] },
+  { id: 'fruit-rush', name: '과일 러시', english: 'FRUIT RUSH', category: 'solo', people: '혼자 플레이', time: '1분', rules: ['네 카드에서 같은 과일끼리 개수를 더하세요. 제시된 숫자와 합계가 같은 과일을 고르세요. 해당하는 과일이 없으면 ‘없음’을 누르세요.', `라운드마다 ${FRUIT_RUSH.roundMs / 1000}초. 정답은 2점, 오답은 1점 차감, 시간 초과는 0점이에요. 점수는 0점 아래로 내려가지 않아요.`, `${FRUIT_RUSH.rounds}라운드에서 ${FRUIT_RUSH.goal}점을 모으면 성공이에요.`] },
   { id: 'solitaire', name: '솔리테어', english: 'SOLITAIRE', category: 'solo', people: '혼자 플레이', time: '5~15분', tag: '', color: 'sage', motif: 'K', desc: '나만의 속도로, 한 장씩 차근차근.', rules: ['클론다이크 1장 뽑기예요. 일곱 줄의 카드를 빨강·검정 번갈아 내림차순으로 쌓아요.', '카드를 선택하고 이동할 줄을 누르세요. 중간 카드를 고르면 그 아래의 묶음도 함께 이동해요. 빈 줄에는 K만 놓을 수 있어요.', '상단의 완성 칸에 같은 무늬 A부터 K까지 모으면 승리해요. 더미는 반복해서 순환할 수 있어요. 이동 취소도 가능해요.'] },
   { id: 'freecell', name: '프리셀', english: 'FREECELL', category: 'solo', people: '혼자 플레이', time: '5~15분', tag: '', color: 'pink', motif: 'Q', desc: '모든 패가 보이는 작은 두뇌 게임.', rules: ['카드 52장을 모두 펼쳐 시작해요. 빨강·검정 번갈아 내림차순으로 쌓아요.', '상단의 빈 프리셀 네 칸에 한 장씩 임시 보관할 수 있어요. 빈 줄에는 어느 카드든 놓을 수 있어요.', '이동 가능한 연속 묶음 수는 (빈 프리셀 + 1) × 2의 빈 줄 수 제곱이에요. 목적지인 빈 줄은 계산에서 제외해요.', '완성 칸에 같은 무늬 A부터 K까지 모으면 승리해요. 카드를 선택한 뒤 목적지를 누르세요.'] },
   { id: 'hearts', name: '하트', english: 'HEARTS', category: 'strategy', people: '나 + 상대 3명', time: '5~8분', tag: '', color: 'coral', motif: '♥', desc: '하트는 예쁘지만, 받지는 마세요.', rules: ['네 명이 13장씩 받아 한 장씩 내요. 처음 나온 무늬가 있으면 반드시 그 무늬를 내야 해요.', '클로버 2부터 시작해요. 첫 트릭에는 가능한 한 벌점 카드를 낼 수 없고, 하트가 깨지기 전에는 하트 선공을 할 수 없어요.', '처음 나온 무늬 중 가장 높은 카드를 낸 사람이 네 장을 가져가요. 하트는 1점, 스페이드 Q는 13점의 벌점이에요.', '카드 넘기기 없이 13트릭 한 라운드로 진행해요. 가장 낮은 벌점이 승리! 한 명이 26점을 모두 받으면 그 사람은 0점, 나머지는 26점이에요.'] },
@@ -28,6 +36,53 @@ export const deck52 = () => SUITS.flatMap((_, s) => Array.from({ length: 13 }, (
 const sorted = a => a.sort((a, b) => a.s - b.s || a.r - b.r);
 const log = (g, text) => { g.message = text; g.log = [text, ...(g.log || [])].slice(0, 6); };
 const finish = (g, outcome, text) => { g.done = true; g.outcome = outcome; log(g, text); };
+
+function fruitRushRound(g) {
+  const types = [0, 1, 2];
+  const repeated = Math.floor(Math.random() * types.length);
+  g.cards = shuffle([...types, repeated]).map((fruit, index) => ({
+    id: `fruit-${g.round}-${index}`, fruit, count: 1 + Math.floor(Math.random() * 4),
+  }));
+  const totals = types.map(fruit => g.cards.reduce((sum, card) => sum + (card.fruit === fruit ? card.count : 0), 0));
+  const targets = Array.from({ length: 7 }, (_, i) => i + 2);
+  const matches = targets.filter(target => totals.filter(total => total === target).length === 1);
+  const misses = targets.filter(target => !totals.includes(target));
+  const choices = !matches.length || Math.random() < .25 ? misses : matches;
+  g.target = choices[Math.floor(Math.random() * choices.length)];
+  g.answer = totals.indexOf(g.target);
+  g.remainingMs = FRUIT_RUSH.roundMs;
+  g.phase = 'play';
+  log(g, '카드 네 장의 과일을 세어 보세요.');
+}
+
+function actFruitRush(g, action, value) {
+  if (g.done) return false;
+  if (action === 'fruit-next' && (g.phase === 'ready' || g.phase === 'review')) {
+    g.round++;
+    fruitRushRound(g);
+    return true;
+  }
+  if (g.phase !== 'play') return false;
+  const timedOut = action === 'fruit-timeout';
+  if (!timedOut && (action !== 'fruit-answer' || ![-1, 0, 1, 2].includes(value))) return false;
+
+  const correct = !timedOut && value === g.answer;
+  const points = timedOut ? 0 : correct ? 2 : -1;
+  const score = Math.max(0, g.score + points);
+  const change = score - g.score;
+  const answer = g.answer === -1 ? '없음' : FRUIT_RUSH.fruits[g.answer];
+  g.score = score;
+  g.phase = 'review';
+  g.remainingMs = 0;
+  const result = timedOut ? '시간 초과' : correct ? '정답' : '오답';
+  g.roundResult = `${result} · 정답 ${answer} · ${change > 0 ? '+' : ''}${change}점`;
+  if (g.round === FRUIT_RUSH.rounds) {
+    finish(g, g.score >= FRUIT_RUSH.goal ? 'win' : 'loss', `최종 점수 ${g.score}점`);
+  } else {
+    log(g, g.roundResult);
+  }
+  return true;
+}
 const beginEffects = g => Object.defineProperty(g, 'effects', { value: [], writable: true, configurable: true, enumerable: false });
 const effect = (g, kind, cards, from, to) => g.effects?.push({ kind, cards: cards.filter(Boolean).map(c => ({ ...c })), from, to });
 function drawToHand(g, who) {
@@ -94,6 +149,9 @@ export function seotdaScore(cards) {
 }
 
 export function createGame(id, options = {}) {
+  if (id === 'fruit-rush') {
+    return { id, deck: [], hands: [[], []], cards: [], done: false, turn: 0, phase: 'ready', round: 0, score: 0, log: [], message: '숫자에 맞는 과일을 제한 시간 안에 고르세요.' };
+  }
   const g = { id, deck: shuffle(deck52()), hands: [[], []], log: [], done: false, turn: 0, phase: 'play', round: 0, selection: [] };
   if (options.humans) g.humans = [...options.humans];
   if (g.humans?.length > 1) g.ready = [false, false];
@@ -292,6 +350,7 @@ function advanceHearts(g) {
 
 export function act(g, action, value) {
   beginEffects(g);
+  if (g.id === 'fruit-rush') return actFruitRush(g, action, value);
   if (g.done && action !== 'undo') return false;
   if (g.humans && !['speed', 'poker', 'badugi', 'seotda'].includes(g.id) && g.turn !== 0) return false;
   if (g.id === 'onecard') {

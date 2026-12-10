@@ -111,6 +111,16 @@ function coverCard(c, x, y, angle = 0, scale = 1) {
   return `<g transform="translate(${x} ${y}) rotate(${angle} 50 72) scale(${scale})"><rect x="4" y="8" width="100" height="144" rx="6" fill="#000" opacity=".18"/><rect width="100" height="144" rx="6" fill="${PAPER}" stroke="#d9cdb5" stroke-width="1"/>${body}${!c.m ? `<text x="8" y="21" font-family="Georgia,serif" font-size="18" font-weight="700" fill="${color}">${rank}</text>${suit(c.s, 13, 32, 11, color)}` : ''}</g>`;
 }
 
+const fruitShapes = [
+  '<path d="M12 9C5 4 1 10 4 16c2 4 4 6 8 4 4 2 6 0 8-4 3-6-1-12-8-7Z" fill="#bd433a"/><path d="M12 9c-1-3 0-5 2-7" fill="none" stroke="#694a35" stroke-width="1.5"/><path d="M13 6c1-4 4-5 7-4-1 3-3 5-7 4Z" fill="#4a743e"/><path d="M6 11c-1 1-1 3 0 4" fill="none" stroke="#f5ad88" stroke-width="1.5" stroke-linecap="round"/>',
+  '<path d="M12 5c-4 0-4 4-6 7-6 7 2 10 6 10s12-3 6-10c-2-3-2-7-6-7Z" fill="#8b9e45"/><path d="M12 6c-1-2 0-4 2-5" fill="none" stroke="#694a35" stroke-width="1.5"/><path d="M12 5C9 1 6 2 4 3c2 3 5 4 8 2Z" fill="#4a743e"/><path d="M7 15c-1 2 0 3 2 4" fill="none" stroke="#dce59e" stroke-width="1.5" stroke-linecap="round"/>',
+  '<path d="M12 5C13 1 17 1 20 2c-1 3-4 5-8 4Z" fill="#4a743e"/><circle cx="12" cy="10" r="6" fill="#7478b8"/><circle cx="7.6" cy="15.6" r="5.5" fill="#565f99"/><circle cx="16.4" cy="15.6" r="5.5" fill="#454f83"/><path d="m11 7 1 2 2-1m-8 4 1 2 2-1m7 0 1 2 2-1" fill="none" stroke="#b2b9e5" stroke-width="1.1" stroke-linecap="round"/>',
+];
+const fruitPositions = [[], [[50, 72]], [[50, 46], [50, 98]], [[50, 39], [29, 90], [71, 90]], [[29, 45], [71, 45], [29, 98], [71, 98]]];
+const fruitCardBody = ({ fruit, count }) => `<rect x="1" y="1" width="98" height="142" rx="9" fill="${PAPER}" stroke="#cdb681" stroke-width="2"/><rect x="7" y="7" width="86" height="130" rx="6" fill="none" stroke="#ddcda8"/>` + fruitPositions[count].map(([x, y]) => `<g transform="translate(${x} ${y}) scale(1.45) translate(-12 -12)">${fruitShapes[fruit]}</g>`).join('');
+export const fruitArt = fruit => svg(fruitShapes[fruit], '0 0 24 24', 'fruit-icon');
+export const fruitCard = card => svg(fruitCardBody(card), '0 0 100 144', 'fruit-card');
+
 export const GAME_THEMES = {
   onecard: { room: 'jade', symbol: '♣', label: '원카드', color: '#b87b59' },
   oldmaid: { room: 'plum', symbol: '★', label: '도둑잡기', color: '#786779' },
@@ -121,6 +131,7 @@ export const GAME_THEMES = {
   hoola: { room: 'jade', symbol: '♣', label: '훌라', color: '#788b7b' },
   badugi: { room: 'ink', symbol: '♦', label: '바둑이', color: '#6d8582' },
   speed: { room: 'wood', symbol: 'ϟ', label: '스피드', color: '#b46a52' },
+  'fruit-rush': { room: 'jade', symbol: '✿', label: '과일 러시', color: '#867644' },
   solitaire: { room: 'jade', symbol: '♠', label: '솔리테어', color: '#7b8b6b' },
   freecell: { room: 'ink', symbol: '♣', label: '프리셀', color: '#778990' },
   hearts: { room: 'plum', symbol: '♥', label: '하트', color: '#a26561' },
@@ -139,6 +150,7 @@ export function coverArt(id) {
     hoola: cards([3, 3, 95, 54, -20], [4, 3, 159, 29, 0], [5, 3, 221, 54, 20]),
     badugi: cards([1, 0, 91, 60, -24], [2, 1, 136, 32, -8], [3, 3, 185, 33, 7], [4, 2, 232, 61, 24]),
     speed: `<path d="M38 88h66M24 113h70M42 139h55" stroke="#e1c38a" stroke-width="4" stroke-linecap="round" opacity=".5"/>` + cards([11, 0, 136, 33, -9], [12, 1, 218, 54, 17]),
+    'fruit-rush': [[0, 2, 91, 55, -19], [1, 3, 153, 32, 0], [2, 1, 218, 52, 19]].map(([fruit, count, x, y, angle]) => `<g transform="translate(${x} ${y}) rotate(${angle} 50 72)">${fruitCardBody({ fruit, count })}</g>`).join(''),
     solitaire: backs + cards([1, 0, 155, 30, -2], [12, 1, 217, 59, 16]),
     freecell: `<g fill="none" stroke="#dac59c" stroke-width="1.5" opacity=".45">${[0, 1, 2, 3].map(i => `<rect x="${61 + i * 62}" y="23" width="47" height="65" rx="4"/>`).join('')}</g>` + cards([1, 3, 111, 88, -12], [2, 2, 192, 86, 12]),
     hearts: cards([12, 0, 120, 42, -13], [1, 1, 208, 46, 16]),
