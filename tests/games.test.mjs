@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { GAMES, createGame, deck52, act, pokerScore, blackjackValue, badugiBest, hwatuDeck, hwatuScore, seotdaScore, onecardLegal, heartsLegal, speedLegal, speedBlocked, solitaireAction, isMeld } from '../games.js';
+import { GAMES, FRUIT_RUSH, createGame, deck52, act, pokerScore, blackjackValue, badugiBest, hwatuDeck, hwatuScore, seotdaScore, onecardLegal, heartsLegal, speedLegal, speedBlocked, solitaireAction, isMeld } from '../games.js';
 
 const c = (r, s = 0) => ({ r, s, id: `${s}-${r}`, up: true });
 const hw = (m, type) => hwatuDeck().find(c => c.m === m && c.type === type);
 
-test('all twelve packs start with valid unique cards', () => {
-  assert.equal(GAMES.length, 12);
+test('all thirteen packs start with valid unique cards', () => {
+  assert.equal(GAMES.length, 13);
   for (const info of GAMES) {
     const g = createGame(info.id);
     assert.equal(g.id, info.id);
@@ -16,6 +16,53 @@ test('all twelve packs start with valid unique cards', () => {
     assert.ok(cards.every(Boolean));
     if (info.id === 'seotda') { assert.equal(cards.length, 20); for (let m = 1; m <= 10; m++) assert.equal(cards.filter(c => c.m === m).length, 2); }
   }
+});
+
+test('fruit rush generates solvable boards and resumes an unfinished match', () => {
+  let g = createGame('fruit-rush');
+  const seen = new Set();
+  for (let round = 1; round <= FRUIT_RUSH.rounds; round++) {
+    assert.ok(act(g, 'fruit-next'));
+    assert.equal(g.round, round);
+    assert.equal(g.remainingMs, FRUIT_RUSH.roundMs);
+    assert.equal(g.cards.length, 4);
+    for (const card of g.cards) {
+      assert.ok(!seen.has(card.id));
+      seen.add(card.id);
+      assert.ok(card.count >= 1 && card.count <= 4);
+    }
+    const totals = FRUIT_RUSH.fruits.map((_, i) => g.cards.filter(c => c.fruit === i).reduce((sum, c) => sum + c.count, 0));
+    const answers = totals.map((total, i) => total === g.target ? i : -1).filter(i => i !== -1);
+    assert.deepEqual(answers, g.answer === -1 ? [] : [g.answer]);
+    g = JSON.parse(JSON.stringify(g));
+    assert.equal(act(g, 'fruit-next'), false);
+    assert.equal(act(g, 'fruit-answer', 3), false);
+    assert.ok(act(g, 'fruit-answer', g.answer));
+    assert.equal(g.score, 2 * round);
+    assert.equal(act(g, 'fruit-answer', g.answer), false);
+  }
+  assert.equal(g.done, true);
+  assert.equal(g.outcome, 'win');
+  assert.equal(act(g, 'fruit-next'), false);
+});
+
+test('fruit rush scores wrong answers and timeouts without dropping below zero', () => {
+  const g = createGame('fruit-rush');
+  for (let round = 1; round <= FRUIT_RUSH.rounds; round++) {
+    assert.ok(act(g, 'fruit-next'));
+    if (round === 1) {
+      assert.ok(act(g, 'fruit-answer', g.answer));
+      assert.equal(g.score, 2);
+    } else if (round <= 4) {
+      assert.ok(act(g, 'fruit-answer', g.answer === -1 ? 0 : -1));
+      assert.equal(g.score, Math.max(0, 3 - round));
+    } else {
+      assert.ok(act(g, 'fruit-timeout'));
+      assert.equal(g.score, 0);
+      assert.match(g.roundResult, /시간 초과/);
+    }
+  }
+  assert.equal(g.outcome, 'loss');
 });
 
 test('poker ranks, ace-low straights, kickers and best five of seven', () => {
